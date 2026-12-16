@@ -1,0 +1,59 @@
+* {box-sizing:border-box}
+body {margin:0;background:#f4f6f2;color:#182f29;font:16px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+main {max-width:980px;margin:auto;padding:24px 16px}
+header, strong, nav, .row, fieldset, .totals {display:flex;align-items:center;gap:10px}
+header {justify-content:space-between;flex-wrap:wrap}
+strong {font-size:20px;letter-spacing:-.7px}
+button,input,select {font:inherit;color:inherit;min-height:44px;background:white;border:0;border-radius:12px;padding:10px 15px}
+button {cursor:pointer;font-weight:600}
+button:hover {background:#e5eee7}
+button:focus-visible,input:focus-visible,select:focus-visible {outline:3px solid #3772dc}
+#add,button[type=submit] {background:#174f40;color:white}
+#add:hover,button[type=submit]:hover {background:#206853}
+nav {justify-content:center;margin:32px 0 20px}
+nav button,#close {font:26px/1 system-ui;width:44px;padding:0}
+h1 {font-size:21px;text-align:center;width:180px;margin:0}
+section, dialog {padding:24px;border-radius:22px;background:white;box-shadow:0 3px 12px #16342508}
+.hero {background:radial-gradient(circle at 90% 0%,#347864,transparent 55%),#12493e;color:white;text-align:center}
+#balance {display:block;font-size:clamp(30px,6vw,48px);letter-spacing:-1px;color:#dcffae}
+.totals {border-top:1px solid #ffffff40;margin-top:20px;padding-top:18px}
+.totals div {flex:1;min-width:0}
+.totals div+div {border-left:1px solid #ffffff40}
+.totals b {display:block;font-size:clamp(16px,4vw,23px)}
+.totals span {color:#dcffae}
+.totals div+div span {color:#ffb59c}
+.grid {display:grid;grid-template-columns:2fr 3fr;gap:18px;margin-top:18px;align-items:start}
+h2 {font-size:19px;margin:0 0 14px;letter-spacing:-.4px}
+small,p,footer {color:#53665f;font-size:14px;font-weight:400}
+footer {text-align:center;padding:24px}
+#count {background:#edf3ed;border-radius:20px;padding:2px 9px}
+.row {width:100%;text-align:left;padding:13px 0;border-radius:0;border-top:1px solid #edf1ed}
+.row span:first-child {flex:1;min-width:0}
+.row small {display:block}
+.row b {max-width:50%;text-align:right}
+.income {color:#08724f}
+.expense,#remove,[role=alert] {color:#aa3e2d}
+.group {display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:20px}
+progress {grid-column:1/-1;width:100%;height:9px;border:none;border-radius:8px;overflow:hidden;accent-color:#248469}
+progress::-webkit-progress-bar {background:#edf2ed}
+progress::-webkit-progress-value {background:#248469;border-radius:8px}
+.group:nth-child(3n+2) progress::-webkit-progress-value {background:#eb9361}
+.group:nth-child(3n) progress::-webkit-progress-value {background:#8170be}
+dialog {width:min(420px,95vw);border:none;color:inherit}
+dialog::backdrop {background:#0b241e80}
+dialog h2 {margin:0}
+fieldset {border:none;margin:12px 0;padding:4px;background:#eff3ef;border-radius:14px}
+fieldset label {flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;cursor:pointer}
+fieldset label:has(:checked) {background:white;border-radius:10px;font-weight:bold}
+input[type=radio] {accent-color:#174f40;margin:0;min-height:0}
+form>label {font-weight:600;font-size:14px}
+form>label input,select {display:block;width:100%;min-width:0;border:1px solid #bccdc4;margin:4px 0 14px;font-size:16px;font-weight:400}
+button[type=submit] {margin-left:auto}
+@media(max-width:720px) {
+  .grid {grid-template-columns:100%}
+  section,dialog {padding:17px}
+  main {padding:16px 12px}
+  nav {margin:22px 0 16px}
+  strong {font-size:17px;gap:5px}
+  #add {font-size:14px;padding:10px}
+}

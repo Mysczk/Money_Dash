@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Money Dash · Měsíční přehled</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+<main>
+<header><strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#184e40"/><path d="M7 21l6-10 5 9 6-10" fill="none" stroke="#cefa8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Money Dash</strong>
+<button id="add">＋ Přidat transakci</button></header>
+<nav aria-label="Výběr měsíce"><button id="prev" aria-label="Předchozí měsíc">‹</button><h1 aria-live="polite"></h1><button id="next" aria-label="Další měsíc">›</button></nav>
+<p role="alert" id="error"></p>
+<section class="hero">
+Měsíční bilance
+<b id="balance"></b>
+<div class="totals"><div><span>↙</span> Příjmy<b id="income"></b></div><div><span>↗</span> Výdaje<b id="expense"></b></div></div>
+</section>
+<div class="grid">
+<section><h2>Výdaje podle kategorií</h2><div id="chart"></div></section>
+<section><h2>Transakce <small id="count"></small></h2><div id="list"></div></section>
+</div>
+<footer>Data jsou uložená pouze v tomto prohlížeči.</footer>
+</main>
+<dialog aria-labelledby="title">
+<form>
+<header><h2 id="title"></h2><button type="button" id="close" aria-label="Zavřít">×</button></header>
+<fieldset aria-label="Typ transakce">
+<label><input name="kind" type="radio" value="expense">Výdaj</label>
+<label><input name="kind" type="radio" value="income">Příjem</label>
+</fieldset>
+<label>Částka v Kč<input id="amount" required inputmode="decimal" placeholder="0,00" maxlength="20"></label>
+<label>Datum<input id="date" type="date" required min="0001-01-01" max="9999-12-31"></label>
+<label>Kategorie<select id="category" required></select></label>
+<label hidden id="customLabel">Název kategorie<input id="custom" maxlength="40"></label>
+<label>Poznámka (nepovinná)<input id="note" maxlength="160"></label>
+<p role="alert" id="warning"></p>
+<header><button type="button" id="remove">Odstranit</button><button type="submit">Uložit</button></header>
+</form>
+</dialog>
+</html>
