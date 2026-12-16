@@ -35,3 +35,14 @@ klíč a obnovte stránku. Tím přepíšete aktuální data, nejprve je také z
 V Node.js 24 spusťte `node --test`. Pro ruční kontrolu v prázdném profilu
 přidejte mzdu 30 000 Kč, Jídlo 1 200 Kč a Dopravu 800 Kč. Po obnovení musí
 výdaje činit 2 000 Kč a bilance 28 000 Kč. Vedlejší měsíc musí být prázdný.
+
+## Grafy
+
+Denní graf a koláč výdajů odpovídají vybranému měsíci. Druhý čárový graf
+vždy zahrnuje aktuální kalendářní měsíc a jedenáct předchozích. Plná čára
+ukazuje příjmy a přerušovaná výdaje. Pod grafy lze rozbalit přesné částky.
+
+V nabídce „Čárové grafy“ lze zaškrtnout více kategorií zvlášť pro příjmy
+a výdaje. Prázdný výběr znamená všechny kategorie. Filtr platí pro oba
+čárové grafy a po obnovení stránky se zruší. Bilance, koláč a seznam
+transakcí vždy zahrnují všechny kategorie.

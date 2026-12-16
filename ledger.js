@@ -34,3 +34,38 @@ export function summarize(rows, month) {
   }
   return {items, income, expense, balance: income - expense, categories}
 }
+
+function aggregate(rows, periods) {
+  const buckets = new Map(periods.map(period => [period, {period, income:0n, expense:0n}]))
+  for (const row of rows) {
+    const bucket = buckets.get(row.date.slice(0, periods[0].length))
+    if (bucket) bucket[row.kind] += BigInt(row.amount)
+  }
+  return [...buckets.values()]
+}
+
+export function dailyTotals(rows, month) {
+  const last = new Date(month + '-01T00:00Z')
+  last.setUTCMonth(last.getUTCMonth() + 1, 0)
+  return aggregate(rows, Array.from({length:last.getUTCDate()}, (_, i) =>
+    month + '-' + String(i + 1).padStart(2,'0')))
+}
+
+export function monthlyTotals(rows, currentMonth) {
+  const date = new Date(currentMonth + '-01T00:00Z')
+  date.setUTCMonth(date.getUTCMonth() - 11)
+  return aggregate(rows, Array.from({length:12}, () => {
+    const period = date.toISOString().slice(0,7)
+    date.setUTCMonth(date.getUTCMonth() + 1)
+    return period
+  }))
+}
+
+export const categoryId = (kind, name) => kind + ':' + name
+
+export function trendData(rows, selected, month, current) {
+  const filtered = selected.size
+    ? rows.filter(row => selected.has(categoryId(row.kind,row.category)))
+    : rows
+  return {daily:dailyTotals(filtered, month), annual:monthlyTotals(filtered, current)}
+}

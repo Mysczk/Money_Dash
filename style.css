@@ -33,12 +33,6 @@ footer {text-align:center;padding:24px}
 .row b {max-width:50%;text-align:right}
 .income {color:#08724f}
 .expense,#remove,[role=alert] {color:#aa3e2d}
-.group {display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:20px}
-progress {grid-column:1/-1;width:100%;height:9px;border:none;border-radius:8px;overflow:hidden;accent-color:#248469}
-progress::-webkit-progress-bar {background:#edf2ed}
-progress::-webkit-progress-value {background:#248469;border-radius:8px}
-.group:nth-child(3n+2) progress::-webkit-progress-value {background:#eb9361}
-.group:nth-child(3n) progress::-webkit-progress-value {background:#8170be}
 dialog {width:min(420px,95vw);border:none;color:inherit}
 dialog::backdrop {background:#0b241e80}
 dialog h2 {margin:0}
@@ -56,4 +50,27 @@ button[type=submit] {margin-left:auto}
   nav {margin:22px 0 16px}
   strong {font-size:17px;gap:5px}
   #add {font-size:14px;padding:10px}
+}
+.group {display:grid;grid-template-columns:12px 1fr auto;gap:9px;align-items:baseline;margin-top:12px}
+.group small {display:block}
+.pie {display:block;width:min(190px,85%);margin:20px auto}
+.grid.trends {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
+.trends h2 {margin:0}
+.trends svg {display:block;width:100%;font:13px system-ui;fill:#425a51}
+.trends polyline {stroke:currentColor;fill:none;stroke-width:2.6;stroke-linejoin:round}
+.trends .expense {stroke-dasharray:5 4}
+.legend {display:flex;gap:18px;margin:16px 0;font-size:14px}
+.legend span:before {content:"";display:inline-block;width:22px;border-top:3px solid;margin:0 6px 4px 0}
+.legend .expense:before {border-top-style:dashed}
+summary {cursor:pointer;padding:12px 0;color:#174f40;font-weight:600;font-size:14px}
+#filters {margin-top:14px}
+#choices {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+#choices label {display:flex;align-items:center;gap:6px;cursor:pointer}
+#choices input {accent-color:#174f40;width:18px;flex:none}
+table {width:100%;font-size:14px;table-layout:fixed;text-align:right}
+td,th {border-bottom:1px solid #edf1ed;padding:6px 0}
+th:first-child {text-align:left;width:27%}
+@media(max-width:720px) {
+  .grid.trends {grid-template-columns:100%}
+  .trends section {padding:14px}
 }
